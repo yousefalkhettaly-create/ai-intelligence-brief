@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>النشرة الأسبوعية للذكاء الاصطناعي | The Weekly AI Intelligence Brief - Issue #1</title>
+    <meta name="description" content="تقرير استخبارات تقنية وبحثي أسبوعي متخصص في الذكاء الاصطناعي، النماذج اللغوية، والبحث العلمي للباحثين والجامعات.">
+    
+    <!-- Google Fonts: Cairo للعربية و Inter للإنجليزية -->
+    <link rel="preconnect" href="https://googleapis.com">
+    <link rel="preconnect" href="https://gstatic.com" crossorigin>
+    <link href="https://googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --primary: #0f172a;
+            --accent: #2563eb;
+            --accent-light: #eff6ff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-verified: #dcfce7;
+            --badge-verified-text: #166534;
+            --badge-analytical: #fef3c7;
+            --badge-analytical-text: #92400e;
+            --badge-warning: #fee2e2;
+            --badge-warning-text: #991b1b;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            font-family: 'Cairo', sans-serif;
+            line-height: 1.7;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 960px;
+            margin: 0 auto;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            color: #ffffff;
+            padding: 40px 30px;
+            border-radius: 16px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.1);
+        }
+
+        header h1 {
+            font-size: 2rem;
+            font-weight: 800;
+            margin-bottom: 8px;
+        }
+
+        header .en-subtitle {
+            font-family: 'Inter', sans-serif;
+            font-size: 1.1rem;
+            color: #94a3b8;
+            direction: ltr;
+            text-align: right;
+            margin-bottom: 20px;
+        }
+
+        .meta-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            font-size: 0.9rem;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 12px 18px;
+            border-radius: 10px;
+            font-family: 'Inter', 'Cairo', sans-serif;
+        }
+
+        .meta-bar span {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        /* Cards & Sections */
+        .card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 28px;
+            margin-bottom: 24px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.02);
+        }
+
+        .arabic-section {
+            direction: rtl;
+            text-align: right;
+            border-right: 5px solid var(--accent);
+        }
+
+        .english-section {
+            direction: ltr;
+            text-align: left;
+            font-family: 'Inter', sans-serif;
+            line-height: 1.65;
+        }
+
+        h2 {
+            font-size: 1.4rem;
+            color: var(--primary);
+            margin-bottom: 16px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        h3 {
+            font-size: 1.1rem;
+            color: var(--primary);
+            margin: 18px 0 8px 0;
+        }
+
+        p {
+            margin-bottom: 12px;
+        }
+
+        ul {
+            padding-inline-start: 22px;
+            margin-bottom: 14px;
+        }
+
+        li {
+            margin-bottom: 8px;
+        }
+
+        /* Badges */
+        .badge {
+            display: inline-block;
+            padding: 2px 8px;
+            border-radius: 6px;
+            font-size: 0.78rem;
+            font-weight: 600;
+            font-family: 'Inter', sans-serif;
+            vertical-align: middle;
+        }
+
+        .badge-verified { background: var(--badge-verified); color: var(--badge-verified-text); }
+        .badge-analytical { background: var(--badge-analytical); color: var(--badge-analytical-text); }
+        .badge-warning { background: var(--badge-warning); color: var(--badge-warning-text); }
+        .badge-neutral { background: #f1f5f9; color: #475569; }
+
+        /* Verdict Box */
+        .verdict-box {
+            background: var(--accent-light);
+            border-radius: 10px;
+            padding: 16px 20px;
+            margin-top: 16px;
+            font-weight: 600;
+            color: #1e3a8a;
+        }
+
+        /* Tables */
+        .table-wrapper {
+            overflow-x: auto;
+            margin: 16px 0;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.92rem;
+        }
+
+        th, td {
+            padding: 12px 14px;
+            border: 1px solid var(--border);
+            text-align: left;
+        }
+
+        th {
+            background-color: #f1f5f9;
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        tr:nth-child(even) {
+            background-color: #f8fafc;
+        }
+
+        /* News Item Block */
+        .news-item {
+            padding: 14px 0;
+            border-bottom: 1px dashed var(--border);
+        }
+        .news-item:last-child {
+            border-bottom: none;
+        }
+
+        .impact-list {
+            list-style: none;
+            padding-left: 0;
+            margin-top: 8px;
+            font-size: 0.92rem;
+            color: #334155;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 30px 0;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 640px) {
+            header { padding: 25px 20px; }
+            header h1 { font-size: 1.5rem; }
+            .card { padding: 20px; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <!-- HEADER -->
+    <header>
+        <h1>النشرة الأسبوعية للذكاء الاصطناعي</h1>
+        <div class="en-subtitle">The Weekly AI Intelligence Brief</div>
+        <div class="meta-bar">
+            <span><strong>العدد / Issue:</strong> #1</span>
+            <span>|</span>
+            <span><strong>النافذة / Window:</strong> 2026-11-21 to 2026-11-28</span>
+            <span>|</span>
+            <span><strong>حالة التحقق / Verification:</strong> جزئي (Partial)</span>
+        </div>
+    </header>
+
+    <!-- ARABIC EXECUTIVE BRIEF -->
+    <section class="card arabic-section">
+        <h2>الملخص التنفيذي <span class="badge badge-neutral">Arabic Brief</span></h2>
+        <h3>أبرز 3 قصص هذا الأسبوع:</h3>
+        <ul>
+            <li><strong>Z.ai تُطلق GLM-5.4</strong> بسياق 1M توكن على معمارية Loop Transformer، دون نشر أوزان أو أسعار رسمية بعد <span class="badge badge-analytical">ثقة B</span>.</li>
+            <li><strong>Anthropic تُطلق Claude Ship</strong> — وكلاء دورة حياة الكود الكاملة (Code Review, PR Steward, Approvals) للمؤسسات <span class="badge badge-verified">ثقة B</span>.</li>
+            <li><strong>Liquid AI تُطلق d1.3-ultra</strong> — نموذج قرارات أحادي التمرير يتصدر Decision Index v2.1 بتكلفة $0.042/1M input بلا كلفة output، مع أوزان مفتوحة لـ d1-2B <span class="badge badge-verified">ثقة B</span>.</li>
+        </ul>
+
+        <div class="verdict-box">
+            💡 <strong>الحكم الأسبوعي:</strong> الأسبوع يُعلن نهاية "النموذج الواحد للجميع" — نحو تخصص صارم (قرارات / كود / سياق).
+        </div>
+
+        <ul style="margin-top: 15px;">
+            <li>🎓 <strong>للباحثين:</strong> ابدأوا اختبار <code>d1-Omni-2B</code> للاستخراج المنظم من ملفات PDF البحثية.</li>
+            <li>🏛️ <strong>للجامعات:</strong> راقبوا <code>Claude Ship</code> قبل أي اعتماد مؤسسي بسبب قيود (HIPAA / ZDR).</li>
+        </ul>
+    </section>
+
+    <!-- 1. EXECUTIVE SUMMARY -->
+    <section class="card english-section">
+        <h2>1. Executive Summary</h2>
+        <p>Three events dominate the week. <strong>Z.ai's GLM-5.4</strong> revives looped-architecture scaling with a 1M-token window — but the absence of published weights, benchmarks, or pricing keeps it at <span class="badge badge-analytical">ANALYTICAL READ | C</span>. <strong>Anthropic's Claude Ship</strong> extends agents into full PR lifecycle governance (policy-as-code approvals), a direct signal that vendor competition has moved from model quality to workflow ownership <span class="badge badge-verified">VERIFIED | B | OFFICIAL BLOG</span>. <strong>Liquid AI's d1.3-ultra</strong> is the week's most strategically novel release: a single-pass decision model priced at $0.042/1M input with zero output-token billing, tied #1 on Artificial Analysis Decision Index v2.1 <span class="badge badge-verified">VERIFIED | B | OFFICIAL BLOG</span>.</p>
+        
+        <h3>Market Shifts:</h3>
+        <ul>
+            <li><strong>Models:</strong> Specialisation over general capability.</li>
+            <li><strong>Agents:</strong> Shift from task execution to policy enforcement.</li>
+            <li><strong>Research:</strong> Three independent arXiv preprints converge on context as a first-class scaling budget.</li>
+            <li><strong>Tools:</strong> Enterprise gating (HIPAA, ZDR) is now a primary buying criterion.</li>
+        </ul>
+    </section>
+
+    <!-- 2. STRATEGIC NEWS -->
+    <section class="card english-section">
+        <h2>2. Strategic News</h2>
+
+        <div class="news-item">
